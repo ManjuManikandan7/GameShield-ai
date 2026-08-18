@@ -1,0 +1,152 @@
+{
+  "datasets": [
+    {
+      "dataset_name": "phishtank_phishing_urls",
+      "source": "PhishTank",
+      "source_url": "https://www.phishtank.com/developer_info.php",
+      "publication_reference": "PhishTank Community. (2025). PhishTank Phishing URL Database. https://www.phishtank.com/",
+      "license": "CC BY-SA 4.0 (verified at: https://creativecommons.org/licenses/by-sa/4.0/)",
+      "downloaded_date": "VERIFICATION_REQUIRED",
+      "original_file": "VERIFICATION_REQUIRED",
+      "number_of_records": "VERIFICATION_REQUIRED",
+      "columns": ["url", "phish_id", "phish_detail_url", "submission_time", "verified", "verification_time", "online", "target"],
+      "label_definition": "phish = confirmed phishing URL; verified = community/verifier confirmed",
+      "preprocessing_steps": [
+        "Remove verified=false entries",
+        "Normalize URLs to lowercase domain",
+        "Deduplicate by URL",
+        "Extract domain-level features"
+      ],
+      "checksum": "VERIFICATION_REQUIRED",
+      "verification_status": "SOURCE_VERIFIED - License must be confirmed before use"
+    },
+    {
+      "dataset_name": "openphish_phishing_urls",
+      "source": "OpenPhish",
+      "source_url": "https://openphish.com/",
+      "publication_reference": "OpenPhish. (2025). OpenPhish Live Phishing Feeds. https://openphish.com/",
+      "license": "VERIFICATION_REQUIRED",
+      "downloaded_date": "VERIFICATION_REQUIRED",
+      "original_file": "VERIFICATION_REQUIRED",
+      "number_of_records": "VERIFICATION_REQUIRED",
+      "columns": ["url", "phishing_domain", "asn", "ip_address", "country", "company"],
+      "label_definition": "phish = confirmed active phishing URL",
+      "preprocessing_steps": [
+        "Remove inactive URLs",
+        "Normalize URLs",
+        "Deduplicate",
+        "Extract hostname and domain features"
+      ],
+      "checksum": "VERIFICATION_REQUIRED",
+      "verification_status": "LICENSE_VERIFICATION_REQUIRED"
+    },
+    {
+      "dataset_name": "urlhaus_phishing_urls",
+      "source": "URLhaus",
+      "source_url": "https://urlhaus.abuse.ch/",
+      "publication_reference": "Abuse.ch. (2025). URLhaus - Malware URL Exchange. https://urlhaus.abuse.ch/",
+      "license": "CC BY-SA 4.0",
+      "downloaded_date": "VERIFICATION_REQUIRED",
+      "original_file": "VERIFICATION_REQUIRED",
+      "number_of_records": "VERIFICATION_REQUIRED",
+      "columns": ["url", "urlhaus_id", "url_status", "threat", "urlhaus_reference", "tld", "active", "date_added"],
+      "label_definition": "phish = URL flagged for phishing/malware distribution",
+      "preprocessing_steps": [
+        "Filter for threat=phishing",
+        "Normalize URLs",
+        "Deduplicate by URL",
+        "Remove offline URLs"
+      ],
+      "checksum": "VERIFICATION_REQUIRED",
+      "verification_status": "SOURCE_VERIFIED - License confirmed"
+    },
+    {
+      "dataset_name": "majestic_million_legitimate_urls",
+      "source": "Majestic",
+      "source_url": "https://majestic.com/reports/majestic-million",
+      "publication_reference": "Majestic. (2025). The Majestic Million - Top 1M Websites. https://majestic.com/reports/majestic-million",
+      "license": "VERIFICATION_REQUIRED",
+      "downloaded_date": "VERIFICATION_REQUIRED",
+      "original_file": "VERIFICATION_REQUIRED",
+      "number_of_records": "VERIFICATION_REQUIRED",
+      "columns": ["rank", "domain", "top_level_domain", "subdomain", "domain_rank", "ips", "ips_count", "ref_subnets", "ref_domains"],
+      "label_definition": "legitimate = top-ranked domain from Majestic Million",
+      "preprocessing_steps": [
+        "Extract unique domains",
+        "Convert to https:// format",
+        "Remove parked/suspicious TLDs if identified",
+        "Sample balanced subset"
+      ],
+      "checksum": "VERIFICATION_REQUIRED",
+      "verification_status": "LICENSE_VERIFICATION_REQUIRED"
+    },
+    {
+      "dataset_name": "ismsgs_social_engineering",
+      "source": "ISMSGS Research Dataset",
+      "source_url": "https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset",
+      "publication_reference": "Almeida, T. A., et al. (2013). SMS Spam Collection Dataset. UCI Machine Learning Repository.",
+      "license": "VERIFICATION_REQUIRED",
+      "downloaded_date": "VERIFICATION_REQUIRED",
+      "original_file": "VERIFICATION_REQUIRED",
+      "number_of_records": "VERIFICATION_REQUIRED",
+      "columns": ["message_text", "label"],
+      "label_definition": "ham = legitimate; spam = spam/phishing/social engineering",
+      "preprocessing_steps": [
+        "Map ham→SAFE, spam→PHISHING or SOCIAL_ENGINEERING based on content heuristics",
+        "Clean text",
+        "Remove duplicates",
+        "Normalize"
+      ],
+      "checksum": "VERIFICATION_REQUIRED",
+      "verification_status": "LICENSE_VERIFICATION_REQUIRED"
+    },
+    {
+      "dataset_name": "spam_sms_dataset_philippines",
+      "source": "Kaggle / Research Community",
+      "source_url": "https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset",
+      "publication_reference": "VERIFICATION_REQUIRED",
+      "license": "VERIFICATION_REQUIRED",
+      "downloaded_date": "VERIFICATION_REQUIRED",
+      "original_file": "VERIFICATION_REQUIRED",
+      "number_of_records": "VERIFICATION_REQUIRED",
+      "columns": ["message_text", "label"],
+      "label_definition": "ham = legitimate; spam = spam/phishing",
+      "preprocessing_steps": [
+        "Map to GameShield labels",
+        "Clean text",
+        "Normalize"
+      ],
+      "checksum": "VERIFICATION_REQUIRED",
+      "verification_status": "LICENSE_VERIFICATION_REQUIRED"
+    },
+    {
+      "dataset_name": "gaming_social_engineering_custom",
+      "source": "Research team - to be collected",
+      "source_url": "VERIFICATION_REQUIRED",
+      "publication_reference": "VERIFICATION_REQUIRED",
+      "license": "VERIFICATION_REQUIRED",
+      "downloaded_date": "VERIFICATION_REQUIRED",
+      "original_file": "data/raw/gaming_messages/gaming_messages.csv",
+      "number_of_records": "VERIFICATION_REQUIRED",
+      "columns": ["message_id", "message_text", "url", "label", "attack_type", "gaming_context", "urgency_indicator", "reward_indicator", "authority_indicator", "threat_indicator", "impersonation_indicator", "external_contact_indicator", "source_type"],
+      "label_definition": "SAFE/SUSPICIOUS/PHISHING/SOCIAL_ENGINEERING",
+      "preprocessing_steps": [
+        "Validate all labels against allowed set",
+        "Clean text",
+        "Normalize URLs",
+        "Deduplicate",
+        "Leakage check"
+      ],
+      "checksum": "VERIFICATION_REQUIRED",
+      "verification_status": "PENDING_COLLECTION"
+    }
+  ],
+  "catalog_notes": [
+    "All entries must have license verified before use in research.",
+    "Source URLs must be confirmed accessible at time of download.",
+    "Checksums must be computed immediately after download.",
+    "Preprocessing steps must be documented in dataset_manifest.json.",
+    "Do not use datasets with unclear licensing or terms of service.",
+    "The gaming-specific dataset must be collected separately with ethical review."
+  ]
+}

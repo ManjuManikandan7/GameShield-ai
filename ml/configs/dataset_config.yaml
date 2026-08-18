@@ -1,0 +1,62 @@
+"""
+Dataset configuration for GameShield AI.
+
+This file defines paths, split ratios, and processing parameters.
+No datasets are downloaded automatically.
+"""
+
+raw:
+  phishing_urls_dir: "data/raw/phishing_urls"
+  legitimate_urls_dir: "data/raw/legitimate_urls"
+  social_engineering_dir: "data/raw/social_engineering"
+  gaming_messages_dir: "data/raw/gaming_messages"
+
+interim_dir: "data/interim"
+processed_dir: "data/processed"
+splits_dir: "data/splits"
+metadata_dir: "data/metadata"
+
+output:
+  text_model_dir: "ml/outputs/text_model"
+  url_model_dir: "ml/outputs/url_model"
+
+split:
+  train_ratio: 0.70
+  validation_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+  stratify: true
+
+cleaning:
+  max_message_length: 4096
+  min_message_length: 1
+  remove_duplicates: true
+  normalize_unicode: true
+  preserve_emoji: true
+
+validation:
+  allowed_labels:
+    - SAFE
+    - SUSPICIOUS
+    - PHISHING
+    - SOCIAL_ENGINEERING
+  allowed_attack_types:
+    - FAKE_REWARD
+    - FAKE_ADMIN
+    - ACCOUNT_VERIFICATION
+    - FREE_CURRENCY
+    - FREE_SKIN
+    - TOURNAMENT_SCAM
+    - IMPERSONATION
+    - MALICIOUS_URL
+    - URGENCY_SCAM
+    - OTHER
+  check_leakage: true
+  leakage_check_fields:
+    - message_text
+    - url
+    - domain
+
+versioning:
+  manifest_file: "data/metadata/dataset_manifest.json"
+  quality_report_file: "data/metadata/data_quality_report.json"
